@@ -19,13 +19,13 @@ Deploying and configuring GLPI to demonstrate centralized IT asset management an
 
 </div>
 
-## 🖥️ GLPI Installation and Project Overview
+## 🖥️ Installation and Lab Overview
 
 This project documents the installation and configuration of **GLPI (Gestionnaire Libre de Parc Informatique)** on Kali Linux to establish a centralized IT asset management system.
 
 The project focuses on hardware and software inventory, endpoint monitoring, and IT asset administration. GLPI Agents will be deployed on virtual machines to collect system information and report it to the central GLPI server, demonstrating centralized computer inventory management.
 
-## 🎯 Project Objectives
+## 🎯 Lab setup objectives
 
 The primary objectives of this project are to:
 
@@ -40,7 +40,7 @@ The primary objectives of this project are to:
 - Document the installation, configuration, and troubleshooting process.
 
 
-## 🛡️ Project Purpose and Scope
+## 🛡️ Lab Purpose and Scope
 
 This project focuses on deploying GLPI as a centralized IT asset management platform to improve asset visibility, inventory tracking, and endpoint administration.
 
@@ -55,7 +55,8 @@ It supports practical implementation in the following areas:
 - System administration and asset reporting
 - IT infrastructure monitoring and management
 
-  ## ⚙️ GLPI System Specifications
+
+## ⚙️ System Specifications
 
 | 🧩 Component | ⚙️ Configuration |
 |---|---|
@@ -71,4 +72,174 @@ It supports practical implementation in the following areas:
 | 🖥️ Agent Deployment | Virtual Machines |
 | 🔍 Management Focus | IT Asset Management |
 | 📦 Inventory Type | Hardware and Software |
+
+## ⚙️ GLPI Installation and Configuration Setup Steps
+
+## Step 1: Update Kali Linux
+
+Update the Kali Linux package repositories and installed packages to ensure the host system is ready for GLPI installation.
+
+**Commands:**
+
+```bash
+sudo apt update
+sudo apt full-upgrade -y
+```
+
+## Step 2: Install and Configure Apache Web Server
+
+Apache HTTP Server was installed and configured on Kali Linux to provide the web server environment required to host the GLPI application.
+
+**Install Apache:**
+
+```bash
+sudo apt install apache2 -y
+```
+
+**Verify installation:**
+
+```bash
+apache2 -v
+```
+
+**Start Apache service:**
+
+```bash
+sudo systemctl start apache2
+```
+
+**Enable Apache at system startup:**
+
+```bash
+sudo systemctl enable apache2
+```
+
+**Verify Apache service status:**
+
+```bash
+sudo systemctl status apache2
+```
+
+<img width="1030" height="524" alt="Screenshot From 2026-12-01 22-56-52" src="https://github.com/user-attachments/assets/c9338a0b-20fa-4e63-91c6-62e2fb40ee4a" />
+
+
+## Step 4: Install and Configure MariaDB
+
+MariaDB provides the database services required by GLPI to store application data, user accounts, configurations, and IT asset records. This step covers its installation, service configuration, and verification on Kali Linux.
+
+**Install MariaDB:**
+
+```bash
+sudo apt install mariadb-server -y
+```
+
+**Verify installation:**
+
+```bash
+mariadb --version
+```
+
+**Start and enable MariaDB:**
+
+```bash
+sudo systemctl start mariadb
+sudo systemctl enable mariadb
+```
+
+**Check service status:**
+
+```bash
+sudo systemctl status mariadb
+```
+
+MariaDB is installed and configured as the database service for GLPI.
+
+<img width="1359" height="598" alt="Screenshot From 2026-12-01 23-39-21" src="https://github.com/user-attachments/assets/51657360-b0f8-4014-b18c-4cdda6a239b9" />
+
+## Step 5: Install PHP and Required Extensions
+
+Install PHP and the extensions required for GLPI to communicate with the web server and database.
+
+**Installation command:**
+
+```bash
+sudo apt install php libapache2-mod-php php-mysql php-curl php-gd php-intl php-mbstring php-xml php-zip php-bz2 php-ldap php-apcu php-cli -y
+```
+
+**Verify installation:**
+
+```bash
+php -v
+```
+## Step 6: Configure the GLPI Database
+
+Configure MariaDB with a dedicated database and user account for GLPI.
+
+### Access MariaDB
+
+```bash
+sudo mariadb
+```
+
+### Create the GLPI Database and User
+
+Execute the following SQL commands to create the database, assign a dedicated user, and grant the required privileges.
+
+```sql
+CREATE DATABASE glpi;
+
+CREATE USER 'glpi'@'localhost' IDENTIFIED BY 'YOUR_STRONG_PASSWORD';
+
+GRANT ALL PRIVILEGES ON glpi.* TO 'glpi'@'localhost';
+
+GRANT SELECT ON mysql.time_zone_name TO 'glpi'@'localhost';
+
+FLUSH PRIVILEGES;
+```
+
+Replace `YOUR_STRONG_PASSWORD` with your chosen strong password.
+
+### Verify Database Configuration
+
+```sql
+SHOW DATABASES;
+SHOW GRANTS FOR 'glpi'@'localhost';
+```
+
+### Exit MariaDB
+
+```sql
+EXIT;
+```
+
+The GLPI database and dedicated user account are now configured for the application.
+
+
+
+
+## Step 5: Download and Configure GLPI
+
+Download the appropriate GLPI release, extract the application files, and configure the web server document root and file permissions.
+
+## Step 6: Configure the GLPI Database
+
+Create a dedicated MariaDB database and database user for GLPI, then configure the necessary database privileges.
+
+## Step 7: Complete GLPI Web Installation
+
+Access the GLPI installation interface through a web browser, configure the database connection, and complete the initial application setup.
+
+**Access URL:**
+
+```text
+http://localhost/glpi
+```
+
+## Step 8: Verify GLPI Installation
+
+Confirm that the GLPI dashboard loads successfully and that the application can communicate with its database.
+
+## Step 9: Prepare for GLPI Agent Deployment
+
+Prepare the GLPI server endpoint for future agent connections from virtual machines. Agent installation and inventory collection will be documented separately.
 
