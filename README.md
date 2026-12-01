@@ -1,6 +1,6 @@
  <div align="center">
 
-# GLPI Installation and Configuration
+# Gestionnaire Libre de Parc Informatique (GLPI) Installation and Configuration on Kali Linux
 
 Installing and configuring GLPI on Kali Linux using Apache HTTP Server, MariaDB, and PHP.
 
