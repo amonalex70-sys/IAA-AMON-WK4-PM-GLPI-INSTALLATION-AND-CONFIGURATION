@@ -239,22 +239,80 @@ ls -l /var/www/
 <img width="801" height="482" alt="Screenshot From 2026-12-02 00-49-55" src="https://github.com/user-attachments/assets/5ce36ce5-954d-4091-8f13-815352a80b6e" />
 
 
+## Step 7: Configure Apache Virtual Host
 
-## Step 7: Complete GLPI Web Installation
+Configure Apache to serve GLPI from its public directory, enabling browser access.
 
-Access the GLPI installation interface through a web browser, configure the database connection, and complete the initial application setup.
+**Create Virtual Host configuration:**
 
-**Access URL:**
-
-```text
-http://localhost/glpi
+```bash
+sudo nano /etc/apache2/sites-available/glpi.conf
 ```
 
-## Step 8: Verify GLPI Installation
+**Configure the Virtual Host:**
 
-Confirm that the GLPI dashboard loads successfully and that the application can communicate with its database.
+```apache
+<VirtualHost *:80>
+    ServerName glpi.localhost
+    DocumentRoot /var/www/glpi/public
 
-## Step 9: Prepare for GLPI Agent Deployment
+    <Directory /var/www/glpi/public>
+        Require all granted
+        RewriteEngine On
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteRule ^(.*)$ index.php [QSA,L]
+    </Directory>
+</VirtualHost>
+```
 
-Prepare the GLPI server endpoint for future agent connections from virtual machines. Agent installation and inventory collection will be documented separately.
+**Enable Apache rewrite module and GLPI site:**
 
+```bash
+sudo a2enmod rewrite
+sudo a2ensite glpi.conf
+```
+
+**Test Apache configuration:**
+
+```bash
+sudo apache2ctl configtest
+```
+
+**Reload Apache:**
+
+```bash
+sudo systemctl reload apache2
+```
+
+A successful `Syntax OK` confirms that the Apache configuration passes the syntax check. GLPI is now configured as an Apache virtual host.
+
+## Step 8: Configure GLPI Local Hostname
+
+Configure a local hostname to access the GLPI application through a web browser.
+
+**Edit the hosts file:**
+
+```bash
+sudo nano /etc/hosts
+```
+
+**Add the hostname mapping:**
+
+```text
+127.0.0.1    glpi.localhost
+```
+
+**Verify hostname resolution:**
+
+```bash
+getent hosts glpi.localhost
+```
+
+**Access GLPI:**
+
+Open the following URL in your browser:
+
+```text
+http://glpi.localhost
+```
+<img width="1357" height="736" alt="Screenshot From 2026-12-02 01-25-16" src="https://github.com/user-attachments/assets/3748c1a8-df42-4dc2-b8da-ff610ded5108" />
