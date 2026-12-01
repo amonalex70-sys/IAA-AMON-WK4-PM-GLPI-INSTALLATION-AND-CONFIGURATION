@@ -85,10 +85,9 @@ Update the Kali Linux package repositories and installed packages to ensure the 
 sudo apt update
 sudo apt full-upgrade -y
 ```
-
 ## Step 2: Install and Configure Apache Web Server
 
-Apache HTTP Server was installed and configured on Kali Linux to provide the web server environment required to host the GLPI application.
+Apache HTTP Server provides the web server environment for GLPI, handling incoming browser requests and delivering the application's web pages. It is installed and configured on Kali Linux to make the GLPI interface accessible through a web browser.
 
 **Install Apache:**
 
@@ -102,19 +101,14 @@ sudo apt install apache2 -y
 apache2 -v
 ```
 
-**Start Apache service:**
+**Start and enable Apache:**
 
 ```bash
 sudo systemctl start apache2
-```
-
-**Enable Apache at system startup:**
-
-```bash
 sudo systemctl enable apache2
 ```
 
-**Verify Apache service status:**
+**Verify service status:**
 
 ```bash
 sudo systemctl status apache2
@@ -123,7 +117,7 @@ sudo systemctl status apache2
 <img width="1030" height="524" alt="Screenshot From 2026-12-01 22-56-52" src="https://github.com/user-attachments/assets/c9338a0b-20fa-4e63-91c6-62e2fb40ee4a" />
 
 
-## Step 4: Install and Configure MariaDB
+## Step 3: Install and Configure MariaDB
 
 MariaDB provides the database services required by GLPI to store application data, user accounts, configurations, and IT asset records. This step covers its installation, service configuration, and verification on Kali Linux.
 
@@ -156,7 +150,7 @@ MariaDB is installed and configured as the database service for GLPI.
 
 <img width="1359" height="598" alt="Screenshot From 2026-12-01 23-39-21" src="https://github.com/user-attachments/assets/51657360-b0f8-4014-b18c-4cdda6a239b9" />
 
-## Step 5: Install PHP and Required Extensions
+## Step 4: Install PHP and Required Extensions
 
 Install PHP and the extensions required for GLPI to communicate with the web server and database.
 
@@ -171,7 +165,7 @@ sudo apt install php libapache2-mod-php php-mysql php-curl php-gd php-intl php-m
 ```bash
 php -v
 ```
-## Step 6: Configure the GLPI Database
+## Step 5: Configure the GLPI Database
 
 Configure MariaDB with a dedicated database and user account for GLPI.
 
@@ -214,16 +208,37 @@ EXIT;
 
 The GLPI database and dedicated user account are now configured for the application.
 
+## Step 6: Download and Configure GLPI
+
+Download and extract GLPI 12.0.2 into Apache's web root directory.
+
+**Navigate to the web root:**
+
+```bash
+cd /var/www/
+```
+
+**Download GLPI:**
+
+```bash
+sudo wget https://github.com/glpi-project/glpi/releases/download/12.0.2/glpi-12.0.2.tgz
+```
+
+**Extract the archive:**
+
+```bash
+sudo tar -xvzf glpi-12.0.2.tgz
+```
+
+**Verify extraction:**
+
+```bash
+ls -l /var/www/
+```
+
+<img width="801" height="482" alt="Screenshot From 2026-12-02 00-49-55" src="https://github.com/user-attachments/assets/5ce36ce5-954d-4091-8f13-815352a80b6e" />
 
 
-
-## Step 5: Download and Configure GLPI
-
-Download the appropriate GLPI release, extract the application files, and configure the web server document root and file permissions.
-
-## Step 6: Configure the GLPI Database
-
-Create a dedicated MariaDB database and database user for GLPI, then configure the necessary database privileges.
 
 ## Step 7: Complete GLPI Web Installation
 
